@@ -46,6 +46,7 @@ return [
     'dashboard' => 'Dashboard',
     'results' => 'Results',
     'settings' => 'Settings',
+    'language' => 'Language',
     'users' => 'Users',
     'documentation' => 'Documentation',
     'documentation_description' => 'Need help getting started or configuring your speedtests?',

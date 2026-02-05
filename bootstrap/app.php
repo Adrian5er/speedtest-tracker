@@ -24,6 +24,10 @@ return Application::configure(basePath: dirname(__DIR__))
             App\Http\Middleware\AllowedIpAddressesMiddleware::class,
         ]);
 
+        $middleware->appendToGroup('web', [
+            App\Http\Middleware\SetLocale::class,
+        ]);
+
         $middleware->prependToGroup('web', [
             App\Http\Middleware\AllowedIpAddressesMiddleware::class,
         ]);

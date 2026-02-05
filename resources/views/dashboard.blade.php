@@ -1,4 +1,4 @@
-<x-app-layout title="Dashboard">
+<x-app-layout :title="__('general.dashboard')">
     <div class="space-y-6 md:space-y-12 dashboard-page">
         <livewire:deprecated-notification-channels-banner />
 

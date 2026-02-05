@@ -4,6 +4,8 @@
     </div>
 
     <div class="flex items-center shrink-0 gap-4">
+        @livewire('language-switcher')
+
         <div
             x-data="{ theme: null }"
             x-init="

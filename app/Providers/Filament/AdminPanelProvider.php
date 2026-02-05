@@ -2,7 +2,12 @@
 
 namespace App\Providers\Filament;
 
+use App\Http\Middleware\SetLocale;
+use App\Livewire\LanguageSwitcher;
 use Filament\Http\Middleware\Authenticate;
+use Filament\Support\Facades\FilamentView;
+use Filament\View\PanelsRenderHook;
+use Illuminate\Support\Facades\Blade;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
@@ -21,6 +26,11 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::USER_MENU_BEFORE,
+            fn (): string => Blade::render('@livewire(\'language-switcher\')'),
+        );
+
         return $panel
             ->default()
             ->id('admin')
@@ -45,6 +55,7 @@ class AdminPanelProvider extends PanelProvider
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
+                SetLocale::class,
                 AuthenticateSession::class,
                 ShareErrorsFromSession::class,
                 VerifyCsrfToken::class,
@@ -57,7 +68,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->navigationGroups([
                 NavigationGroup::make()
-                    ->label(__('general.settings'))
+                    ->label(fn (): string => __('general.settings'))
                     ->collapsible(false),
             ]);
     }
